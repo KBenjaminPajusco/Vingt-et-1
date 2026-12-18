@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Vingt-et-1</title>
+  <meta name="description" content="Le 21 aux dés, jeu à boire : on se passe le téléphone, on secoue, on boit.">
+  <meta name="theme-color" content="#0b0a10">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Vingt-et-1">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- Barre du haut pendant la partie -->
+  <header id="topbar" class="hidden">
+    <div class="pill" id="pill-player">—</div>
+    <div class="pill gold" id="pill-beat">À battre : —</div>
+    <div class="pill pot" id="pill-pot">🍺 1</div>
+    <button class="icon" id="btn-menu" aria-label="Menu">☰</button>
+  </header>
+
+  <!-- Bulle du croupier -->
+  <div id="bubble" class="hidden"></div>
+
+  <!-- Zone de lancer -->
+  <footer id="rollbar" class="hidden">
+    <div id="shake-hint">📳 Secoue le téléphone… et arrête pour lancer !</div>
+    <button id="btn-hold" class="big">Maintiens pour secouer</button>
+  </footer>
+
+  <!-- Résultat -->
+  <section id="result" class="hidden card">
+    <div id="result-dice"></div>
+    <div id="result-score"></div>
+    <div id="result-text"></div>
+    <button id="btn-next" class="big">Passer le tel</button>
+  </section>
+
+  <!-- Écran « passe le téléphone » -->
+  <section id="pass" class="screen hidden">
+    <div class="pass-inner">
+      <div class="small">Passe le téléphone à</div>
+      <div id="pass-name">—</div>
+      <div id="pass-info"></div>
+      <button id="btn-me" class="big">C’est moi, j’ai le tel !</button>
+    </div>
+  </section>
+
+  <!-- Accueil / réglages -->
+  <section id="setup" class="screen">
+    <div class="setup-inner">
+      <h1>Vingt<span>-et-</span>1</h1>
+      <p class="tag">Le jeu de dés à boire, présenté par <b>Monsieur Chasse</b> 🚽</p>
+
+      <button id="btn-resume" class="big alt hidden">Reprendre la partie</button>
+
+      <h2>Joueurs</h2>
+      <ul id="players"></ul>
+      <form id="add-form">
+        <input id="add-name" placeholder="Prénom" maxlength="16" autocomplete="off" enterkeyhint="done">
+        <button type="submit">＋</button>
+      </form>
+
+      <details>
+        <summary>Règles &amp; réglages</summary>
+        <div class="rules">
+          <p>On lance <b>2 dés</b>. Le score, c’est les deux dés collés, le plus grand d’abord : <b>5 et 2 → 52</b>.</p>
+          <p><b>Double</b> : ça rajoute des gorgées dans le pot, et tu relances.</p>
+          <p>Sinon c’est la <b>battle</b> : tu dois faire <b>plus</b> que le joueur d’avant. Si tu rates, tu bois tout le pot et le suivant repart de zéro.</p>
+        </div>
+        <label class="row">Pot de départ
+          <select id="opt-pot"><option>1</option><option selected>2</option><option>3</option><option>5</option></select>
+        </label>
+        <label class="row">Un double ajoute
+          <select id="opt-double">
+            <option value="face" selected>la valeur du dé (double 4 → +4)</option>
+            <option value="one">+1 gorgée</option>
+            <option value="two">+2 gorgées</option>
+          </select>
+        </label>
+        <label class="row">Le 21 bat tout <input type="checkbox" id="opt-21" checked></label>
+        <label class="row">Égalité = perdu <input type="checkbox" id="opt-tie" checked></label>
+        <label class="row">Battle réussie ajoute au pot
+          <select id="opt-pass"><option value="0" selected>rien</option><option value="1">+1</option></select>
+        </label>
+        <label class="row">Sons <input type="checkbox" id="opt-sound" checked></label>
+        <label class="row">Voix du croupier <input type="checkbox" id="opt-voice" checked></label>
+      </details>
+
+      <button id="btn-start" class="big">Lancer la partie</button>
+      <p class="fine">Buvez avec modération. Personne n’est obligé de boire : de l’eau, ça compte aussi.</p>
+      <p class="fine" id="install-tip"></p>
+    </div>
+  </section>
+
+  <!-- Menu en jeu -->
+  <section id="menu" class="screen hidden">
+    <div class="setup-inner">
+      <h2>Tableau des gorgées</h2>
+      <table id="scores"></table>
+      <label class="row">Sons <input type="checkbox" id="menu-sound"></label>
+      <label class="row">Voix du croupier <input type="checkbox" id="menu-voice"></label>
+      <button id="btn-close-menu" class="big">Retour au jeu</button>
+      <button id="btn-quit" class="big alt">Nouvelle partie</button>
+    </div>
+  </section>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
