@@ -46,6 +46,6 @@ python3 -m http.server 8000   # puis http://localhost:8000
 - `sw.js` : cache hors ligne. **Incrémenter `VERSION`** à chaque mise en ligne.
 - `vendor/` : three.js r187 et cannon-es (licence MIT), minifiés.
 
-En ligne sur **https://kbenjaminpajusco.github.io/vingt-et-1/** (GitHub Pages).
+En ligne sur **https://benjamin.pajusco.fr/Vingt-et-1/** (GitHub Pages, branche `claude/beautiful-bell-m06nd2`).
 
 Buvez avec modération.
